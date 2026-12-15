@@ -11,6 +11,10 @@ with direct integration and scaling-factor methods for comparison.
 gracemb relies on `gracetbox <https://github.com/LMGauer/gracetbox>`_ to
 read, filter and convert the GRACE / GRACE-FO solutions.
 
+If you use gracemb, please cite: Gauer, L.-M., Chanard, K., & Fleitout, L.
+(2026). gracemb (Version 1.0.0) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.25217161
+
 .. toctree::
    :maxdepth: 2
    :caption: User guide

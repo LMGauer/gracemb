@@ -1,5 +1,7 @@
 # gracemb
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25217160.svg)](https://doi.org/10.5281/zenodo.25217160)
+
 **gracemb** estimates the mass balance of a source of interest (lake,
 reservoir, glacier, ice cap, ...) from GRACE and GRACE-FO gridded solutions.
 It implements **MILLS** (MItigating Leakage through Least-Squares), which
@@ -114,7 +116,11 @@ ruff check gracemb
 If you use gracemb, please cite:
 
 > Gauer, L.-M., Chanard, K., & Fleitout, L. (2026). gracemb (Version 1.0.0)
-> [Software]. <https://github.com/LMGauer/gracemb>
+> [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25217161>
+
+This DOI identifies version 1.0.0; the DOI
+[10.5281/zenodo.25217160](https://doi.org/10.5281/zenodo.25217160) always
+resolves to the latest version.
 
 The MILLS method is described in a manuscript in preparation (Gauer, L.-M.,
 Chanard, K., Fleitout, L., Crétaux, J.-F., & Grandin, R.); this section will be
