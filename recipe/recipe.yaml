@@ -1,19 +1,19 @@
 # conda-forge recipe (rattler-build schema) for gracemb.
 #
 # This recipe is NOT ready to submit to conda-forge/staged-recipes yet:
-#   1. gracemb itself has no released archive yet -> no source URL/sha256 below.
+#   1. the sha256 of the release archive below is still a placeholder.
 #   2. `gracetbox` (a hard runtime dependency, imported by every module
 #      in this package) has no conda-forge feedstock yet; its publication
 #      is in progress. Until it is accepted, this recipe cannot be
 #      submitted, since conda-forge requires every runtime dependency to
 #      already be resolvable from a conda channel.
 #
-# Once both are done: fill in `version`/`sha256` below, uncomment the
+# Once both are done: fill in `sha256` below, uncomment the
 # `gracetbox` line with its actual minimum version, and drop this file
 # into a `recipes/gracemb/` PR against conda-forge/staged-recipes.
 
 context:
-  version: "0.0.4.dev1"  # development version; set to the release tag (see header)
+  version: "1.0.0"
 
 package:
   name: gracemb

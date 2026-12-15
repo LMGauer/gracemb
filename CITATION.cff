@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use gracemb, please cite it as below."
 title: "gracemb: regional mass balance from GRACE and GRACE-FO with the MILLS leakage correction"
 type: software
+version: 1.0.0
+date-released: "2026-12-15"
 authors:
   - family-names: Gauer
     given-names: Louis-Marie

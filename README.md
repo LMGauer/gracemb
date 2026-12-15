@@ -113,8 +113,8 @@ ruff check gracemb
 
 If you use gracemb, please cite:
 
-> Gauer, L.-M., Chanard, K., & Fleitout, L. gracemb [Software].
-> <https://github.com/LMGauer/gracemb>
+> Gauer, L.-M., Chanard, K., & Fleitout, L. (2026). gracemb (Version 1.0.0)
+> [Software]. <https://github.com/LMGauer/gracemb>
 
 The MILLS method is described in a manuscript in preparation (Gauer, L.-M.,
 Chanard, K., Fleitout, L., Crétaux, J.-F., & Grandin, R.); this section will be
