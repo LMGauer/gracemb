@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint, tests and documentation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      # environment.yml installs gracetbox from its GitHub repository.
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: gracemb
+          channel-priority: strict
+
+      - name: Install development dependencies
+        run: conda install -y -c conda-forge pytest ruff=0.16.6 panel "sphinx>=7,<10" "sphinx_rtd_theme>=3,<4"
+
+      - name: Install gracemb
+        run: python -m pip install --no-deps -e .
+
+      - name: Ruff (docstrings)
+        run: ruff check gracemb
+
+      - name: Tests
+        run: pytest tests/
+
+      - name: Documentation
+        run: sphinx-build -b html -W --keep-going doc doc/_build/html

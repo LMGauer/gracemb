@@ -1,0 +1,46 @@
+# Runtime environment for gracemb.
+#
+#   conda env create -f environment.yml
+#   conda activate gracemb
+#   python -m pip install --no-deps .
+#
+# Dependencies come from conda-forge. gracetbox, which is not yet on
+# conda-forge, is installed by pip from its GitHub repository; its own
+# dependencies are listed below so that pip finds them already satisfied.
+name: gracemb
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python>=3.10.12
+  - pip
+  - setuptools>=77
+
+  # gracemb dependencies (keep in sync with pyproject.toml)
+  - antimeridian
+  - geopandas
+  - multimethod
+  - numpy
+  - pandas
+  - platformdirs
+  - pyogrio
+  - shapely
+  - tqdm
+  - xarray>=2025.0.0
+
+  # gracetbox dependencies
+  - numba
+  - matplotlib
+  - pyshtools
+  - lenapy
+  - python-dateutil
+  - typing_extensions
+
+  # Optional: Panel forms (gracemb.gui) and the example notebook
+  # - panel
+  # - jupyterlab
+  # - cartopy                  # maps of the example notebook
+
+  - pip:
+      - gracetbox @ git+https://github.com/LMGauer/gracetbox.git

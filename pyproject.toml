@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools >= 77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+requires-python = ">= 3.10.12"
+name = "gracemb"
+description = "Regional mass-balance estimation from GRACE/GRACE-FO data (MILLS method)"
+authors = [
+    {name = "Louis-Marie Gauer", email = "lmgauer@estvideo.fr"},
+    {name = "Kristel Chanard"},
+    {name = "Luce Fleitout"},
+]
+readme = {file = "README.md", content-type = "text/markdown"}
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = [
+    "antimeridian",
+    "geopandas",
+    "gracetbox",
+    "multimethod",
+    "numpy",
+    "pandas",
+    "platformdirs",
+    "pyogrio",
+    "shapely",
+    "tqdm",
+    "xarray",
+]
+dynamic = ["version"]
+keywords = ["GRACE", "GRACE-FO", "mass balance", "leakage", "gravimetry", "hydrology"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+
+[project.urls]
+Homepage = "https://github.com/LMGauer/gracemb"
+Repository = "https://github.com/LMGauer/gracemb"
+Issues = "https://github.com/LMGauer/gracemb/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+gui = ["panel"]
+dev = ["pytest", "ruff==0.16.6"]
+doc = [
+    "sphinx >=7,<10",
+    "sphinx-rtd-theme >=3,<4",
+]
+
+[tool.setuptools]
+platforms = ["Any"]
+
+[tool.setuptools.packages.find]
+include = ["gracemb*"]
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
+
+[tool.pytest.ini_options]
+addopts = "--color=yes"
+
+[tool.ruff]
+required-version = "0.16.6"
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+# Docstring checks only: the code itself is intentionally left as published.
+select = ["D"]
+# D202 would require removing blank lines inside the code.
+ignore = ["D202"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

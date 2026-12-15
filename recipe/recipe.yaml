@@ -1,0 +1,76 @@
+# conda-forge recipe (rattler-build schema) for gracemb.
+#
+# This recipe is NOT ready to submit to conda-forge/staged-recipes yet:
+#   1. gracemb itself has no released archive yet -> no source URL/sha256 below.
+#   2. `gracetbox` (a hard runtime dependency, imported by every module
+#      in this package) has no conda-forge feedstock yet; its publication
+#      is in progress. Until it is accepted, this recipe cannot be
+#      submitted, since conda-forge requires every runtime dependency to
+#      already be resolvable from a conda channel.
+#
+# Once both are done: fill in `version`/`sha256` below, uncomment the
+# `gracetbox` line with its actual minimum version, and drop this file
+# into a `recipes/gracemb/` PR against conda-forge/staged-recipes.
+
+context:
+  version: "0.0.4.dev1"  # development version; set to the release tag (see header)
+
+package:
+  name: gracemb
+  version: ${{ version }}
+
+source:
+  # GitHub release archive of the version above.
+  url: https://github.com/LMGauer/gracemb/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"  # placeholder (see header)
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=77
+  run:
+    - python >=3.10
+    - antimeridian
+    - geopandas
+    - multimethod
+    - numpy
+    - pandas
+    - platformdirs
+    # To uncomment once `gracetbox` has an accepted conda-forge feedstock;
+    # pin the minimum version to match its first published release.
+    # - gracetbox
+    - pyogrio
+    - shapely
+    - tqdm
+    - xarray
+    # `panel` (gracemb's optional `gui` extra, see pyproject.toml) is
+    # intentionally NOT a run dependency: only gracemb/gui.py needs it, and
+    # importing gracemb itself never requires it. Users who need the Panel
+    # forms should also install the conda-forge `panel` package.
+
+tests:
+  - python:
+      imports:
+        - gracemb
+  - script:
+      - pip check
+    requirements:
+      run:
+        - pip
+
+about:
+  homepage: https://github.com/LMGauer/gracemb
+  repository: https://github.com/LMGauer/gracemb
+  summary: Regional mass-balance estimation from GRACE/GRACE-FO data (MILLS method)
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - LMGauer

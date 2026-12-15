@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use gracemb, please cite it as below."
+title: "gracemb: regional mass balance from GRACE and GRACE-FO with the MILLS leakage correction"
+type: software
+authors:
+  - family-names: Gauer
+    given-names: Louis-Marie
+    email: lmgauer@estvideo.fr
+    orcid: "https://orcid.org/0000-0002-2938-2933"
+  - family-names: Chanard
+    given-names: Kristel
+    affiliation: "Université Paris Cité, Institut de physique du globe de Paris, CNRS, IGN, Paris, France"
+  - family-names: Fleitout
+    given-names: Luce
+    affiliation: "Laboratoire de Géologie, École Normale Supérieure, Université PSL, CNRS, Paris, France"
+repository-code: "https://github.com/LMGauer/gracemb"
+url: "https://lmgauer.github.io/gracemb/"
+license: GPL-3.0-or-later
+keywords:
+  - GRACE
+  - GRACE-FO
+  - mass balance
+  - leakage correction
+  - MILLS

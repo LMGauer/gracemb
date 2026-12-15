@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+
+# Documentation
+doc/_build/
+
+# Editors
+.vscode/
+.idea/
+
+# Example data and outputs (large GRACE/-FO grids are not versioned)
+examples/data/GRACEs_solutions/*.pkl
+examples/data/GRACEs_solutions/IPGP_MSSA_v2023/
+examples/test*
+examples/outputs*
